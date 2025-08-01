@@ -8,7 +8,7 @@ function App() {
       <header className="App-header">
         <nav className="navbar">
           <div className="nav-brand">
-            <h2>VendorTrack Pro</h2>
+            <h2>RMR Contract Management</h2>
           </div>
           <div className="nav-links">
             <a href="#dashboard">Dashboard</a>

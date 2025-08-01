@@ -1,6 +1,6 @@
 <!-- Use this file to provide workspace-specific custom instructions to Copilot. For more details, visit https://code.visualstudio.com/docs/copilot/copilot-customization#_use-a-githubcopilotinstructionsmd-file -->
 
-# VendorTrack Pro - Vendor Contract Tracking System
+# RMR Contract Management - Vendor Contract Tracking System
 
 This is a property management vendor contract tracking application built with React, Node.js, and SQLite.
 

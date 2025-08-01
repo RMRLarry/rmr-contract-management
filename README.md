@@ -1,10 +1,10 @@
-# VendorTrack Pro - Vendor Contract Tracking System
+# RMR Contract Management - Vendor Contract Tracking System
 
 A comprehensive property management application designed to streamline vendor contract tracking, compliance monitoring, and performance management for property management companies.
 
 ## 🏢 Overview
 
-VendorTrack Pro centralizes vendor profiles, contracts, and compliance documents while automating reminders for expirations and renewals. Built specifically for property management companies to efficiently manage their vendor relationships and ensure compliance.
+RMR Contract Management centralizes vendor profiles, contracts, and compliance documents while automating reminders for expirations and renewals. Built specifically for property management companies to efficiently manage their vendor relationships and ensure compliance.
 
 ## ✨ Key Features
 
@@ -179,7 +179,7 @@ The application automatically initializes the SQLite database on first run using
 
 ### Property Management Software Integration
 
-VendorTrack Pro is designed with integration capabilities for popular property management platforms:
+RMR Contract Management is designed with integration capabilities for popular property management platforms:
 
 #### Yardi Systems
 - Vendor data synchronization
