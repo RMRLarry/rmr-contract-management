@@ -2,6 +2,28 @@ import React, { useState } from 'react';
 import './Dashboard.css';
 import CreateContractModal from './CreateContractModal';
 import AddVendorModal from './AddVendorModal';
+import VendorList from './VendorList';
+
+interface Vendor {
+  id?: string;
+  companyName: string;
+  contactPerson: string;
+  email: string;
+  phone: string;
+  address: string;
+  city: string;
+  state: string;
+  zipCode: string;
+  licenseNumber: string;
+  insuranceProvider: string;
+  insurancePolicyNumber: string;
+  insuranceExpirationDate: string;
+  taxId: string;
+  paymentTerms: string;
+  preferredContactMethod: string;
+  notes: string;
+  serviceCategories: string[];
+}
 
 interface DashboardStats {
   totalVendors: number;
@@ -14,6 +36,9 @@ const Dashboard: React.FC = () => {
   // Modal state
   const [isCreateContractModalOpen, setIsCreateContractModalOpen] = useState(false);
   const [isAddVendorModalOpen, setIsAddVendorModalOpen] = useState(false);
+  const [isVendorListOpen, setIsVendorListOpen] = useState(false);
+  const [vendorToEdit, setVendorToEdit] = useState<Vendor | null>(null);
+  const [vendorModalMode, setVendorModalMode] = useState<'add' | 'edit'>('add');
 
   // Mock data - will be replaced with API calls
   const stats: DashboardStats = {
@@ -30,15 +55,45 @@ const Dashboard: React.FC = () => {
     // You could also update the dashboard stats here
   };
 
-  const handleCreateVendor = (vendorData: any) => {
+  const handleCreateVendor = (vendorData: Vendor) => {
     console.log('Creating vendor:', vendorData);
     // Here you would typically make an API call to create the vendor
-    alert(`Vendor "${vendorData.name}" created successfully!`);
+    alert(`Vendor "${vendorData.companyName}" created successfully!`);
+    setIsAddVendorModalOpen(false);
+    // You could also update the dashboard stats here
+  };
+
+  const handleUpdateVendor = (vendorData: Vendor) => {
+    console.log('Updating vendor:', vendorData);
+    // Here you would typically make an API call to update the vendor
+    alert(`Vendor "${vendorData.companyName}" updated successfully!`);
+    setIsAddVendorModalOpen(false);
+    setVendorToEdit(null);
     // You could also update the dashboard stats here
   };
 
   const handleAddVendor = () => {
+    setVendorModalMode('add');
+    setVendorToEdit(null);
     setIsAddVendorModalOpen(true);
+  };
+
+  const handleEditVendor = (vendor: Vendor) => {
+    setVendorModalMode('edit');
+    setVendorToEdit(vendor);
+    setIsAddVendorModalOpen(true);
+  };
+
+  const handleVendorModalSubmit = (vendorData: Vendor) => {
+    if (vendorModalMode === 'edit') {
+      handleUpdateVendor(vendorData);
+    } else {
+      handleCreateVendor(vendorData);
+    }
+  };
+
+  const handleManageVendors = () => {
+    setIsVendorListOpen(true);
   };
 
   const handleUploadDocument = () => {
@@ -81,6 +136,9 @@ const Dashboard: React.FC = () => {
       <div className="quick-actions">
         <h2>Quick Actions</h2>
         <div className="action-buttons">
+          <button className="action-btn primary" onClick={handleManageVendors}>
+            Manage Vendors
+          </button>
           <button className="action-btn primary" onClick={handleAddVendor}>
             Add New Vendor
           </button>
@@ -135,11 +193,24 @@ const Dashboard: React.FC = () => {
         onSubmit={handleCreateContract}
       />
 
-      {/* Add Vendor Modal */}
+      {/* Add/Edit Vendor Modal */}
       <AddVendorModal
         isOpen={isAddVendorModalOpen}
-        onClose={() => setIsAddVendorModalOpen(false)}
-        onSubmit={handleCreateVendor}
+        onClose={() => {
+          setIsAddVendorModalOpen(false);
+          setVendorToEdit(null);
+        }}
+        onSubmit={handleVendorModalSubmit}
+        vendor={vendorToEdit}
+        mode={vendorModalMode}
+      />
+
+      {/* Vendor List Modal */}
+      <VendorList
+        isOpen={isVendorListOpen}
+        onClose={() => setIsVendorListOpen(false)}
+        onEditVendor={handleEditVendor}
+        onAddVendor={handleAddVendor}
       />
     </div>
   );

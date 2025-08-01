@@ -1,14 +1,43 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import './AddVendorModal.css';
+
+interface Vendor {
+  id?: string;
+  companyName: string;
+  contactPerson: string;
+  email: string;
+  phone: string;
+  address: string;
+  city: string;
+  state: string;
+  zipCode: string;
+  licenseNumber: string;
+  insuranceProvider: string;
+  insurancePolicyNumber: string;
+  insuranceExpirationDate: string;
+  taxId: string;
+  paymentTerms: string;
+  preferredContactMethod: string;
+  notes: string;
+  serviceCategories: string[];
+}
 
 interface AddVendorModalProps {
   isOpen: boolean;
   onClose: () => void;
-  onSubmit: (vendorData: any) => void;
+  onSubmit: (vendorData: Vendor) => void;
+  vendor?: Vendor | null; // For edit mode
+  mode?: 'add' | 'edit';
 }
 
-const AddVendorModal: React.FC<AddVendorModalProps> = ({ isOpen, onClose, onSubmit }) => {
-  const [formData, setFormData] = useState({
+const AddVendorModal: React.FC<AddVendorModalProps> = ({ 
+  isOpen, 
+  onClose, 
+  onSubmit, 
+  vendor = null, 
+  mode = 'add' 
+}) => {
+  const [formData, setFormData] = useState<Vendor>({
     companyName: '',
     contactPerson: '',
     email: '',
@@ -25,8 +54,36 @@ const AddVendorModal: React.FC<AddVendorModalProps> = ({ isOpen, onClose, onSubm
     paymentTerms: 'net-30',
     preferredContactMethod: 'email',
     notes: '',
-    serviceCategories: [] as string[]
+    serviceCategories: []
   });
+
+  // Update form data when vendor prop changes (for edit mode)
+  useEffect(() => {
+    if (vendor && mode === 'edit') {
+      setFormData(vendor);
+    } else {
+      // Reset form for add mode
+      setFormData({
+        companyName: '',
+        contactPerson: '',
+        email: '',
+        phone: '',
+        address: '',
+        city: '',
+        state: '',
+        zipCode: '',
+        licenseNumber: '',
+        insuranceProvider: '',
+        insurancePolicyNumber: '',
+        insuranceExpirationDate: '',
+        taxId: '',
+        paymentTerms: 'net-30',
+        preferredContactMethod: 'email',
+        notes: '',
+        serviceCategories: []
+      });
+    }
+  }, [vendor, mode, isOpen]);
 
   const serviceCategories = [
     'HVAC',
@@ -111,7 +168,7 @@ const AddVendorModal: React.FC<AddVendorModalProps> = ({ isOpen, onClose, onSubm
     <div className="modal-overlay" onClick={onClose}>
       <div className="modal-content vendor-modal" onClick={e => e.stopPropagation()}>
         <div className="modal-header">
-          <h2>Add New Vendor</h2>
+          <h2>{mode === 'edit' ? 'Edit Vendor' : 'Add New Vendor'}</h2>
           <button className="close-btn" onClick={onClose}>&times;</button>
         </div>
         
@@ -371,7 +428,7 @@ const AddVendorModal: React.FC<AddVendorModalProps> = ({ isOpen, onClose, onSubm
               Cancel
             </button>
             <button type="submit" className="btn-submit">
-              Add Vendor
+              {mode === 'edit' ? 'Update Vendor' : 'Add Vendor'}
             </button>
           </div>
         </form>
