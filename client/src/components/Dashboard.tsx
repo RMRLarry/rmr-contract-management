@@ -1,5 +1,7 @@
-import React from 'react';
+import React, { useState } from 'react';
 import './Dashboard.css';
+import CreateContractModal from './CreateContractModal';
+import AddVendorModal from './AddVendorModal';
 
 interface DashboardStats {
   totalVendors: number;
@@ -9,12 +11,42 @@ interface DashboardStats {
 }
 
 const Dashboard: React.FC = () => {
+  // Modal state
+  const [isCreateContractModalOpen, setIsCreateContractModalOpen] = useState(false);
+  const [isAddVendorModalOpen, setIsAddVendorModalOpen] = useState(false);
+
   // Mock data - will be replaced with API calls
   const stats: DashboardStats = {
     totalVendors: 45,
     activeContracts: 23,
     expiringContracts: 3,
     overdueTasks: 2
+  };
+
+  const handleCreateContract = (contractData: any) => {
+    console.log('Creating contract:', contractData);
+    // Here you would typically make an API call to create the contract
+    alert(`Contract "${contractData.title}" created successfully!`);
+    // You could also update the dashboard stats here
+  };
+
+  const handleCreateVendor = (vendorData: any) => {
+    console.log('Creating vendor:', vendorData);
+    // Here you would typically make an API call to create the vendor
+    alert(`Vendor "${vendorData.name}" created successfully!`);
+    // You could also update the dashboard stats here
+  };
+
+  const handleAddVendor = () => {
+    setIsAddVendorModalOpen(true);
+  };
+
+  const handleUploadDocument = () => {
+    alert('Upload Document functionality coming soon!');
+  };
+
+  const handleGenerateReport = () => {
+    alert('Generate Report functionality coming soon!');
   };
 
   return (
@@ -49,10 +81,21 @@ const Dashboard: React.FC = () => {
       <div className="quick-actions">
         <h2>Quick Actions</h2>
         <div className="action-buttons">
-          <button className="action-btn primary">Add New Vendor</button>
-          <button className="action-btn secondary">Create Contract</button>
-          <button className="action-btn secondary">Upload Document</button>
-          <button className="action-btn secondary">Generate Report</button>
+          <button className="action-btn primary" onClick={handleAddVendor}>
+            Add New Vendor
+          </button>
+          <button 
+            className="action-btn secondary" 
+            onClick={() => setIsCreateContractModalOpen(true)}
+          >
+            Create Contract
+          </button>
+          <button className="action-btn secondary" onClick={handleUploadDocument}>
+            Upload Document
+          </button>
+          <button className="action-btn secondary" onClick={handleGenerateReport}>
+            Generate Report
+          </button>
         </div>
       </div>
 
@@ -84,6 +127,20 @@ const Dashboard: React.FC = () => {
           </div>
         </div>
       </div>
+
+      {/* Create Contract Modal */}
+      <CreateContractModal
+        isOpen={isCreateContractModalOpen}
+        onClose={() => setIsCreateContractModalOpen(false)}
+        onSubmit={handleCreateContract}
+      />
+
+      {/* Add Vendor Modal */}
+      <AddVendorModal
+        isOpen={isAddVendorModalOpen}
+        onClose={() => setIsAddVendorModalOpen(false)}
+        onSubmit={handleCreateVendor}
+      />
     </div>
   );
 };

@@ -1,0 +1,207 @@
+.vendor-modal {
+  max-width: 800px;
+  max-height: 90vh;
+}
+
+.vendor-form {
+  padding: 30px;
+  max-height: 80vh;
+  overflow-y: auto;
+}
+
+.form-section {
+  margin-bottom: 30px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid #ecf0f1;
+}
+
+.form-section:last-of-type {
+  border-bottom: none;
+}
+
+.form-section h3 {
+  color: #2c3e50;
+  margin: 0 0 15px 0;
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
+.section-description {
+  color: #7f8c8d;
+  margin-bottom: 15px;
+  font-size: 0.9rem;
+}
+
+.checkbox-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.checkbox-label {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  padding: 8px;
+  border-radius: 6px;
+  transition: background-color 0.2s ease;
+}
+
+.checkbox-label:hover {
+  background-color: #f8f9fa;
+}
+
+.checkbox-label input[type="checkbox"] {
+  width: auto;
+  margin-right: 8px;
+  cursor: pointer;
+}
+
+.checkbox-text {
+  font-size: 0.9rem;
+  color: #2c3e50;
+}
+
+.checkbox-label input[type="checkbox"]:checked + .checkbox-text {
+  font-weight: 500;
+  color: #3498db;
+}
+
+/* Scrollbar styling for webkit browsers */
+.vendor-form::-webkit-scrollbar {
+  width: 8px;
+}
+
+.vendor-form::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 4px;
+}
+
+.vendor-form::-webkit-scrollbar-thumb {
+  background: #bdc3c7;
+  border-radius: 4px;
+}
+
+.vendor-form::-webkit-scrollbar-thumb:hover {
+  background: #95a5a6;
+}
+
+/* Enhanced form styling for vendor modal */
+.vendor-modal .form-group {
+  margin-bottom: 20px;
+}
+
+.vendor-modal .form-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 20px;
+}
+
+.vendor-modal .form-group label {
+  display: block;
+  margin-bottom: 5px;
+  color: #2c3e50;
+  font-weight: 500;
+  font-size: 0.9rem;
+}
+
+.vendor-modal .form-group input,
+.vendor-modal .form-group select,
+.vendor-modal .form-group textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #bdc3c7;
+  border-radius: 6px;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+  box-sizing: border-box;
+}
+
+.vendor-modal .form-group input:focus,
+.vendor-modal .form-group select:focus,
+.vendor-modal .form-group textarea:focus {
+  outline: none;
+  border-color: #3498db;
+  box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
+}
+
+.vendor-modal .form-group textarea {
+  resize: vertical;
+  min-height: 100px;
+}
+
+.vendor-modal .form-actions {
+  display: flex;
+  gap: 15px;
+  justify-content: flex-end;
+  margin-top: 30px;
+  padding-top: 20px;
+  border-top: 1px solid #ecf0f1;
+  position: sticky;
+  bottom: 0;
+  background: white;
+}
+
+.vendor-modal .btn-cancel,
+.vendor-modal .btn-submit {
+  padding: 12px 24px;
+  border: none;
+  border-radius: 6px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-weight: 500;
+}
+
+.vendor-modal .btn-cancel {
+  background-color: #ecf0f1;
+  color: #2c3e50;
+}
+
+.vendor-modal .btn-cancel:hover {
+  background-color: #bdc3c7;
+}
+
+.vendor-modal .btn-submit {
+  background-color: #27ae60;
+  color: white;
+}
+
+.vendor-modal .btn-submit:hover {
+  background-color: #219a52;
+}
+
+@media (max-width: 768px) {
+  .vendor-modal {
+    width: 95%;
+    margin: 20px;
+    max-height: 95vh;
+  }
+  
+  .vendor-form {
+    padding: 20px;
+  }
+  
+  .checkbox-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .vendor-modal .form-row {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  
+  .form-section {
+    margin-bottom: 25px;
+  }
+  
+  .vendor-modal .form-actions {
+    flex-direction: column;
+  }
+  
+  .vendor-modal .btn-cancel,
+  .vendor-modal .btn-submit {
+    width: 100%;
+  }
+}
