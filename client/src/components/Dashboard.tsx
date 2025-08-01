@@ -52,7 +52,7 @@ const Dashboard: React.FC = () => {
   return (
     <div className="dashboard">
       <div className="dashboard-header">
-        <h1>Vendor Contract Dashboard</h1>
+        <h1>RMR Contract Management</h1>
         <p>Property Management Contract Tracking System</p>
       </div>
 
