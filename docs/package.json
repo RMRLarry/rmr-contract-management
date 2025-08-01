@@ -1,0 +1,12 @@
+{
+  "name": "pdf-generator",
+  "version": "1.0.0",
+  "description": "PDF generation for executive summary",
+  "main": "generate-pdf.js",
+  "scripts": {
+    "generate-pdf": "node generate-pdf.js"
+  },
+  "dependencies": {
+    "puppeteer": "^21.0.0"
+  }
+}
