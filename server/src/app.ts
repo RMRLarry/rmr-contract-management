@@ -73,13 +73,13 @@ class VendorContractApp {
 
     // API routes
     this.app.use('/api/auth', authRoutes);
-    this.app.use('/api/vendors', authenticateToken, vendorRoutes);
-    this.app.use('/api/contracts', authenticateToken, contractRoutes);
-    this.app.use('/api/properties', authenticateToken, propertyRoutes);
+    this.app.use('/api/vendors', vendorRoutes);
+    this.app.use('/api/contracts', contractRoutes);
+    this.app.use('/api/properties', propertyRoutes);
     this.app.use('/api/compliance', authenticateToken, complianceRoutes);
     this.app.use('/api/performance', authenticateToken, performanceRoutes);
     this.app.use('/api/notifications', authenticateToken, notificationRoutes);
-    this.app.use('/api/reports', authenticateToken, reportRoutes);
+    this.app.use('/api/reports', reportRoutes);
 
     // Catch-all route for undefined endpoints
     this.app.use((req: Request, res: Response) => {

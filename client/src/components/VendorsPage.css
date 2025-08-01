@@ -1,0 +1,80 @@
+.vendors-page {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.vendors-header {
+  margin-bottom: 40px;
+}
+
+.page-header-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 20px;
+}
+
+.page-title-section {
+  flex: 1;
+}
+
+.vendors-header h1 {
+  color: #333333;
+  font-size: 2.5rem;
+  margin-bottom: 10px;
+}
+
+.vendors-header p {
+  color: #7f8c8d;
+  font-size: 1.1rem;
+}
+
+.back-to-dashboard-btn {
+  background: #333333;
+  color: white;
+  border: none;
+  padding: 12px 20px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: 500;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.back-to-dashboard-btn:hover {
+  background: #555555;
+  transform: translateY(-1px);
+}
+
+.back-to-dashboard-btn:active {
+  transform: translateY(0);
+}
+
+.vendors-content {
+  width: 100%;
+}
+
+@media (max-width: 768px) {
+  .vendors-page {
+    padding: 15px;
+  }
+  
+  .page-header-content {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+  
+  .vendors-header h1 {
+    font-size: 2rem;
+  }
+  
+  .back-to-dashboard-btn {
+    align-self: flex-start;
+  }
+}

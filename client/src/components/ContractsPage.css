@@ -1,0 +1,128 @@
+.contracts-page {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.contracts-header {
+  margin-bottom: 40px;
+}
+
+.page-header-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 20px;
+}
+
+.page-title-section {
+  flex: 1;
+}
+
+.contracts-header h1 {
+  color: #333333;
+  font-size: 2.5rem;
+  margin-bottom: 10px;
+}
+
+.contracts-header p {
+  color: #7f8c8d;
+  font-size: 1.1rem;
+}
+
+.back-to-dashboard-btn {
+  background: #333333;
+  color: white;
+  border: none;
+  padding: 12px 20px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: 500;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.back-to-dashboard-btn:hover {
+  background: #555555;
+  transform: translateY(-1px);
+}
+
+.back-to-dashboard-btn:active {
+  transform: translateY(0);
+}
+
+.contracts-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 30px;
+}
+
+.create-contract-btn {
+  padding: 12px 24px;
+  background-color: #333333;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.create-contract-btn:hover {
+  background-color: #555555;
+}
+
+.contracts-content {
+  width: 100%;
+}
+
+/* Override modal styles when used in page mode */
+.contracts-content .modal-overlay {
+  position: static;
+  background: none;
+  display: block;
+  z-index: auto;
+}
+
+.contracts-content .modal-content {
+  background: none;
+  border-radius: 0;
+  box-shadow: none;
+  width: 100%;
+  max-width: none;
+  max-height: none;
+  overflow: visible;
+}
+
+.contracts-content .modal-header {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .contracts-page {
+    padding: 15px;
+  }
+  
+  .page-header-content {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+  
+  .contracts-header h1 {
+    font-size: 2rem;
+  }
+  
+  .back-to-dashboard-btn {
+    align-self: flex-start;
+  }
+  
+  .contracts-actions {
+    justify-content: center;
+  }
+}

@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import './VendorList.css';
 
 interface Vendor {
@@ -29,6 +29,7 @@ interface VendorListProps {
   onClose: () => void;
   onEditVendor: (vendor: Vendor) => void;
   onAddVendor: () => void;
+  isPageMode?: boolean; // Add this prop to handle page vs modal mode
 }
 
 const serviceCategories = [
@@ -37,94 +38,78 @@ const serviceCategories = [
   'Snow Removal', 'Legal', 'Insurance', 'Accounting', 'Property Management Software'
 ];
 
-// Mock vendor data - this would come from API in real implementation
-const mockVendors: Vendor[] = [
-  {
-    id: '1',
-    companyName: 'ABC Plumbing Services',
-    contactPerson: 'John Smith',
-    email: 'john@abcplumbing.com',
-    phone: '(555) 123-4567',
-    address: '123 Main St',
-    city: 'Anytown',
-    state: 'CA',
-    zipCode: '12345',
-    licenseNumber: 'PL-12345',
-    insuranceProvider: 'State Farm',
-    insurancePolicyNumber: 'SF-789456',
-    insuranceExpirationDate: '2025-12-31',
-    taxId: '12-3456789',
-    paymentTerms: 'net-30',
-    preferredContactMethod: 'email',
-    notes: 'Reliable plumbing contractor',
-    serviceCategories: ['Plumbing', 'General Maintenance'],
-    createdDate: '2024-01-15',
-    lastModified: '2024-07-20'
-  },
-  {
-    id: '2',
-    companyName: 'GreenLawn Landscaping',
-    contactPerson: 'Maria Garcia',
-    email: 'maria@greenlawn.com',
-    phone: '(555) 987-6543',
-    address: '456 Oak Ave',
-    city: 'Anytown',
-    state: 'CA',
-    zipCode: '12345',
-    licenseNumber: 'LS-67890',
-    insuranceProvider: 'Allstate',
-    insurancePolicyNumber: 'AS-123789',
-    insuranceExpirationDate: '2025-06-30',
-    taxId: '98-7654321',
-    paymentTerms: 'net-15',
-    preferredContactMethod: 'phone',
-    notes: 'Excellent landscaping work',
-    serviceCategories: ['Landscaping', 'Snow Removal'],
-    createdDate: '2024-02-01',
-    lastModified: '2024-07-15'
-  },
-  {
-    id: '3',
-    companyName: 'Elite HVAC Solutions',
-    contactPerson: 'Robert Johnson',
-    email: 'rob@elitehvac.com',
-    phone: '(555) 456-7890',
-    address: '789 Pine Rd',
-    city: 'Anytown',
-    state: 'CA',
-    zipCode: '12345',
-    licenseNumber: 'HV-34567',
-    insuranceProvider: 'Progressive',
-    insurancePolicyNumber: 'PG-456123',
-    insuranceExpirationDate: '2025-03-15',
-    taxId: '45-6789012',
-    paymentTerms: 'net-30',
-    preferredContactMethod: 'email',
-    notes: 'HVAC specialists',
-    serviceCategories: ['HVAC'],
-    createdDate: '2024-03-10',
-    lastModified: '2024-07-25'
-  }
-];
-
 const VendorList: React.FC<VendorListProps> = ({ 
   isOpen, 
   onClose, 
   onEditVendor, 
-  onAddVendor 
+  onAddVendor,
+  isPageMode = false
 }) => {
+  const [vendors, setVendors] = useState<Vendor[]>([]);
+  const [loading, setLoading] = useState(false);
   const [searchTerm, setSearchTerm] = useState('');
   const [filterCategory, setFilterCategory] = useState('');
   const [sortBy, setSortBy] = useState<'name' | 'date' | 'category'>('name');
 
+  // Fetch vendors when component opens or in page mode
+  useEffect(() => {
+    if (isOpen || isPageMode) {
+      fetchVendors();
+    }
+  }, [isOpen, isPageMode]);
+
+  const fetchVendors = async () => {
+    console.log('Fetching vendors...');
+    setLoading(true);
+    try {
+      const response = await fetch('/api/vendors');
+      console.log('Vendors API response:', response.status);
+      if (response.ok) {
+        const data = await response.json();
+        console.log('Vendors data received:', data.length, 'vendors');
+        // Transform the data to match the frontend interface
+        const transformedVendors = data.map((vendor: any) => ({
+          id: vendor.id.toString(),
+          companyName: vendor.company_name,
+          contactPerson: vendor.contact_person || '',
+          email: vendor.email || '',
+          phone: vendor.phone || '',
+          address: vendor.address || '',
+          city: vendor.city || '',
+          state: vendor.state || '',
+          zipCode: vendor.zip_code || '',
+          licenseNumber: vendor.license_number || '',
+          insuranceProvider: vendor.insurance_provider || '',
+          insurancePolicyNumber: vendor.insurance_policy_number || '',
+          insuranceExpirationDate: vendor.insurance_expiration_date || '',
+          taxId: vendor.tax_id || '',
+          paymentTerms: vendor.payment_terms || '',
+          preferredContactMethod: vendor.preferred_contact_method || '',
+          notes: vendor.notes || '',
+          serviceCategories: vendor.service_categories ? vendor.service_categories.split(',') : [],
+          createdDate: vendor.created_at,
+          lastModified: vendor.created_at
+        }));
+        console.log('Transformed vendors:', transformedVendors.length);
+        setVendors(transformedVendors);
+      } else {
+        console.error('Failed to fetch vendors:', response.status);
+      }
+    } catch (error) {
+      console.error('Error fetching vendors:', error);
+    } finally {
+      setLoading(false);
+    }
+  };
+
   // Filter and sort vendors
   const filteredVendors = useMemo(() => {
-    let filtered = mockVendors.filter(vendor => {
+    let filtered = vendors.filter((vendor: Vendor) => {
       const matchesSearch = 
         vendor.companyName.toLowerCase().includes(searchTerm.toLowerCase()) ||
         vendor.contactPerson.toLowerCase().includes(searchTerm.toLowerCase()) ||
         vendor.email.toLowerCase().includes(searchTerm.toLowerCase()) ||
-        vendor.serviceCategories.some(cat => 
+        vendor.serviceCategories.some((cat: string) => 
           cat.toLowerCase().includes(searchTerm.toLowerCase())
         );
       
@@ -135,7 +120,7 @@ const VendorList: React.FC<VendorListProps> = ({
     });
 
     // Sort vendors
-    filtered.sort((a, b) => {
+    filtered.sort((a: Vendor, b: Vendor) => {
       switch (sortBy) {
         case 'name':
           return a.companyName.localeCompare(b.companyName);
@@ -150,18 +135,32 @@ const VendorList: React.FC<VendorListProps> = ({
     });
 
     return filtered;
-  }, [searchTerm, filterCategory, sortBy]);
+  }, [vendors, searchTerm, filterCategory, sortBy]);
 
   const handleEditClick = (vendor: Vendor) => {
     onEditVendor(vendor);
     onClose();
   };
 
-  const handleDeleteClick = (vendorId: string) => {
+  const handleDeleteClick = async (vendorId: string) => {
     if (window.confirm('Are you sure you want to delete this vendor?')) {
-      console.log('Deleting vendor:', vendorId);
-      // Here you would call the delete API
-      alert('Vendor deleted successfully!');
+      try {
+        const response = await fetch(`/api/vendors/${vendorId}`, {
+          method: 'DELETE',
+        });
+
+        if (response.ok) {
+          alert('Vendor deleted successfully!');
+          // Refresh the vendor list
+          fetchVendors();
+        } else {
+          const error = await response.text();
+          alert(`Error deleting vendor: ${error}`);
+        }
+      } catch (error) {
+        console.error('Error deleting vendor:', error);
+        alert('Error deleting vendor. Please try again.');
+      }
     }
   };
 
@@ -175,15 +174,16 @@ const VendorList: React.FC<VendorListProps> = ({
     return 'active';
   };
 
-  if (!isOpen) return null;
+  if (!isOpen && !isPageMode) return null;
 
-  return (
-    <div className="modal-overlay">
-      <div className="vendor-list-modal">
+  const renderContent = () => (
+    <div className="vendor-list-modal">
+      {!isPageMode && (
         <div className="vendor-list-header">
           <h2>Vendor Management</h2>
           <button className="close-button" onClick={onClose}>×</button>
         </div>
+      )}
 
         <div className="vendor-list-controls">
           <div className="search-section">
@@ -230,7 +230,11 @@ const VendorList: React.FC<VendorListProps> = ({
           </div>
 
           <div className="vendor-grid">
-            {filteredVendors.map(vendor => (
+            {loading ? (
+              <div style={{ textAlign: 'center', padding: '20px' }}>
+                Loading vendors...
+              </div>
+            ) : filteredVendors.map(vendor => (
               <div key={vendor.id} className="vendor-card">
                 <div className="vendor-card-header">
                   <h3>{vendor.companyName}</h3>
@@ -298,7 +302,7 @@ const VendorList: React.FC<VendorListProps> = ({
             ))}
           </div>
 
-          {filteredVendors.length === 0 && (
+          {!loading && filteredVendors.length === 0 && (
             <div className="no-vendors">
               <p>No vendors found matching your search criteria.</p>
               <button className="btn-add-vendor-empty" onClick={onAddVendor}>
@@ -307,7 +311,16 @@ const VendorList: React.FC<VendorListProps> = ({
             </div>
           )}
         </div>
-      </div>
+    </div>
+  );
+
+  if (isPageMode) {
+    return renderContent();
+  }
+
+  return (
+    <div className="modal-overlay">
+      {renderContent()}
     </div>
   );
 };

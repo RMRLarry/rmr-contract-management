@@ -164,12 +164,12 @@
 }
 
 .vendor-modal .btn-submit {
-  background-color: #27ae60;
+  background-color: #333333;
   color: white;
 }
 
 .vendor-modal .btn-submit:hover {
-  background-color: #219a52;
+  background-color: #555555;
 }
 
 @media (max-width: 768px) {

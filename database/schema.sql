@@ -262,3 +262,85 @@ INSERT INTO system_settings (setting_key, setting_value, description) VALUES
 ('allowed_file_types', 'pdf,doc,docx,xls,xlsx,jpg,jpeg,png,gif', 'Allowed file types for uploads'),
 ('email_notifications_enabled', 'true', 'Enable email notifications'),
 ('default_contract_renewal_notice', '30', 'Default number of days for contract renewal notice');
+
+-- Insert sample users
+INSERT INTO users (email, password_hash, first_name, last_name, role, is_active) VALUES
+('admin@rmrcontractmgmt.com', '$2b$10$dummy.hash.for.admin.user', 'System', 'Administrator', 'admin', true),
+('john.doe@rmrcontractmgmt.com', '$2b$10$dummy.hash.for.john.doe', 'John', 'Doe', 'manager', true),
+('mary.smith@rmrcontractmgmt.com', '$2b$10$dummy.hash.for.mary.smith', 'Mary', 'Smith', 'viewer', true);
+
+-- Insert sample vendors
+INSERT INTO vendors (company_name, contact_person, email, phone, address, city, state, zip_code, 
+                    license_number, tax_id, insurance_provider, insurance_policy_number, insurance_expiration_date,
+                    payment_terms, preferred_contact_method, is_active) VALUES
+('ABC Plumbing Services', 'John Smith', 'john@abcplumbing.com', '(555) 123-4567', '123 Main St', 'Anytown', 'CA', '12345',
+ 'PL-12345', '12-3456789', 'State Farm', 'SF-789456', '2025-12-31', 'net-30', 'email', true),
+ 
+('GreenLawn Landscaping', 'Maria Garcia', 'maria@greenlawn.com', '(555) 987-6543', '456 Oak Ave', 'Anytown', 'CA', '12345',
+ 'LS-67890', '98-7654321', 'Allstate', 'AS-123789', '2025-06-30', 'net-15', 'phone', true),
+ 
+('Elite HVAC Solutions', 'Robert Johnson', 'rob@elitehvac.com', '(555) 456-7890', '789 Pine Rd', 'Anytown', 'CA', '12345',
+ 'HV-34567', '45-6789012', 'Progressive', 'PG-456123', '2025-03-15', 'net-30', 'email', true),
+ 
+('CleanPro Services', 'Lisa Wilson', 'lisa@cleanpro.com', '(555) 321-9876', '321 Elm St', 'Anytown', 'CA', '12345',
+ 'CL-98765', '78-9012345', 'Farmers', 'FM-789012', '2025-09-30', 'net-15', 'email', true),
+ 
+('SecureGuard Security', 'David Brown', 'david@secureguard.com', '(555) 654-3210', '654 Maple Dr', 'Anytown', 'CA', '12345',
+ 'SG-54321', '34-5678901', 'Liberty Mutual', 'LM-345678', '2025-11-15', 'net-30', 'phone', true),
+ 
+('PowerTech Electrical', 'Jennifer Lee', 'jen@powertech.com', '(555) 789-0123', '987 Cedar Ln', 'Anytown', 'CA', '12345',
+ 'EL-87654', '56-7890123', 'Nationwide', 'NW-567890', '2025-08-20', 'net-30', 'email', true);
+
+-- Insert sample properties  
+INSERT INTO properties (name, address, city, state, zip_code, property_type, units_count, 
+                       square_footage, year_built, managed_by, is_active) VALUES
+('Sunrise Apartments', '100 Sunrise Blvd', 'Anytown', 'CA', '12345', 'residential', 24, 18000, 2015, 1, true),
+('Downtown Office Plaza', '200 Business St', 'Anytown', 'CA', '12345', 'commercial', 8, 25000, 2018, 1, true),
+('Oakwood Condominiums', '300 Oak Street', 'Anytown', 'CA', '12345', 'residential', 36, 28000, 2020, 2, true),
+('Retail Center West', '400 Shopping Way', 'Anytown', 'CA', '12345', 'commercial', 12, 15000, 2012, 2, true),
+('Garden View Townhomes', '500 Garden Ave', 'Anytown', 'CA', '12345', 'residential', 18, 22000, 2019, 1, true);
+
+-- Insert sample contracts
+INSERT INTO contracts (vendor_id, property_id, contract_number, title, description, contract_type, status,
+                      start_date, end_date, auto_renew, renewal_notice_days, contract_value, payment_schedule,
+                      terms_and_conditions, created_by, approved_by, approved_at) VALUES
+
+(1, 1, 'CON-2024-001', 'Plumbing Maintenance Contract', 'Annual plumbing maintenance and emergency repairs for Sunrise Apartments', 
+ 'maintenance', 'active', '2024-01-01', '2024-12-31', true, 30, 12000.00, 'monthly',
+ 'Standard plumbing maintenance terms with 24/7 emergency response', 1, 2, '2023-12-15 10:30:00'),
+
+(2, 1, 'CON-2024-002', 'Landscaping Services Contract', 'Monthly landscaping and grounds maintenance for Sunrise Apartments',
+ 'service', 'active', '2024-03-01', '2025-02-28', true, 60, 18000.00, 'monthly',
+ 'Complete landscaping services including mowing, trimming, and seasonal cleanup', 1, 2, '2024-02-20 14:15:00'),
+
+(3, 2, 'CON-2024-003', 'HVAC Maintenance Agreement', 'Quarterly HVAC system maintenance for Downtown Office Plaza',
+ 'maintenance', 'active', '2024-02-01', '2025-01-31', true, 45, 24000.00, 'quarterly',
+ 'Preventive maintenance and priority service for all HVAC systems', 1, 2, '2024-01-25 09:45:00'),
+
+(4, 3, 'CON-2024-004', 'Cleaning Services Contract', 'Weekly cleaning services for Oakwood Condominiums common areas',
+ 'service', 'active', '2024-01-15', '2024-12-31', false, 30, 15600.00, 'monthly',
+ 'Professional cleaning of all common areas including lobbies, hallways, and amenities', 2, 2, '2024-01-10 11:20:00'),
+
+(5, 2, 'CON-2024-005', 'Security Services Agreement', '24/7 security monitoring for Downtown Office Plaza',
+ 'service', 'active', '2024-04-01', '2025-03-31', true, 90, 36000.00, 'monthly',
+ 'Round-the-clock security monitoring with patrol services', 1, 2, '2024-03-20 16:30:00'),
+
+(6, 4, 'CON-2024-006', 'Electrical Maintenance Contract', 'Electrical system maintenance for Retail Center West',
+ 'maintenance', 'active', '2024-01-01', '2024-12-31', true, 30, 8400.00, 'monthly',
+ 'Regular electrical system inspections and maintenance', 2, 2, '2023-12-28 13:45:00'),
+
+(1, 5, 'CON-2024-007', 'Emergency Plumbing Services', 'On-call emergency plumbing services for Garden View Townhomes',
+ 'service', 'active', '2024-05-01', '2025-04-30', true, 60, 6000.00, 'monthly',
+ 'Emergency plumbing response within 2 hours', 1, 2, '2024-04-25 08:15:00'),
+
+(3, 3, 'CON-2024-008', 'HVAC Upgrade Project', 'HVAC system upgrade for Oakwood Condominiums',
+ 'project', 'active', '2024-06-01', '2024-08-31', false, 0, 85000.00, 'milestone',
+ 'Complete HVAC system upgrade with new energy-efficient units', 1, 2, '2024-05-20 10:00:00'),
+
+(2, 4, 'CON-2024-009', 'Seasonal Landscaping Contract', 'Seasonal landscaping services for Retail Center West',
+ 'service', 'active', '2024-04-01', '2024-11-30', false, 30, 9600.00, 'monthly',
+ 'Seasonal planting, maintenance, and holiday decorations', 2, 2, '2024-03-25 15:20:00'),
+
+(4, 5, 'CON-2023-010', 'Deep Cleaning Project', 'Annual deep cleaning project for Garden View Townhomes',
+ 'project', 'completed', '2023-11-01', '2023-12-15', false, 0, 12500.00, 'one-time',
+ 'Comprehensive deep cleaning of all common areas and amenities', 1, 2, '2023-10-20 12:30:00');

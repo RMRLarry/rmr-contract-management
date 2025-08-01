@@ -109,7 +109,8 @@
 }
 
 .btn-cancel,
-.btn-submit {
+.btn-submit,
+.btn-upload {
   padding: 12px 24px;
   border: none;
   border-radius: 6px;
@@ -128,12 +129,21 @@
 }
 
 .btn-submit {
-  background-color: #3498db;
+  background-color: #333333;
   color: white;
 }
 
 .btn-submit:hover {
-  background-color: #2980b9;
+  background-color: #555555;
+}
+
+.btn-upload {
+  background-color: #f39c12;
+  color: white;
+}
+
+.btn-upload:hover {
+  background-color: #e67e22;
 }
 
 @media (max-width: 768px) {
